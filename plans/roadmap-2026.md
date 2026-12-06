@@ -12,11 +12,11 @@
 
 | Version | Status | Theme | Focus | Design | Plan |
 |---------|--------|-------|-------|--------|------|
-| **0.6.15.0** | ✅ Shipped | **UX** | TUI Dashboard for Paper Engine | [spec](docs/superpowers/specs/2026-04-27-paper-engine-dashboard-design.md) | [impl](plans/plan-paper-engine-dashboard.md) · [ux](docs/superpowers/plans/dashboard-ux-improvements.md) |
+| **0.6.15.0** | ✅ Shipped | **UX** | TUI Dashboard for Paper Engine | [spec](docs/superpowers/specs/2026-04-27-paper-engine-dashboard-design.md) | [impl](archive/plan-paper-engine-dashboard.md) · [ux](docs/superpowers/plans/dashboard-ux-improvements.md) |
 | **0.6.16.0** | ✅ Shipped | **Safety** | Live state isolation + trailing exit fixes | [spec](docs/superpowers/specs/2026-04-28-live-state-isolation-design.md) | [plan](docs/superpowers/plans/2026-04-28-live-state-isolation.md) |
 | **0.6.17.0** | ✅ Shipped | **Data** | Sector enrichment in universes + scan outputs | — | [impl](docs/superpowers/plans/2026-05-17-enrich-universes-with-sectors.md) |
 | **0.6.18.x** | ✅ Shipped | **Stability** | VCP bug fixes, dashboard UX, FMP rate limiting | — | — |
-| **0.6.19.0** | ✅ Shipped | **Cleanup + Reliability** | VCP strategy plugin removal + dashboard hardening | — | [plan](plans/plan-remove-vcp-strategy.md) · [CHANGELOG](../CHANGELOG.md) |
+| **0.6.19.0** | ✅ Shipped | **Cleanup + Reliability** | VCP strategy plugin removal + dashboard hardening | — | [plan](../docs/archive/2026-05-31-remove-vcp-strategy-plan.md) · [CHANGELOG](../CHANGELOG.md) |
 | **0.6.19.18** | ✅ Shipped | **UX** | Trend screener setup/buy point 1:1 pairing + interactive HTML | [mockup](scans/mockup-improved.html) | [plan](plans/trend-screener-ux-overhaul.md) · [CHANGELOG](../CHANGELOG.md) |
 | **0.6.19.19** | ✅ Shipped | **Fix** | Proximity-based section classification + lower-risk entry selection | [mockup](scans/mockup-improved.html) | [plan](plans/classification-logic-fix.md) · [CHANGELOG](../CHANGELOG.md) |
 | **0.6.19.20** | ✅ Shipped | **Fix** | Same-level re-entry rejection for repeat losing trades | — | [plan](plans/prevent-repeat-losing-trades.md) · [CHANGELOG](../CHANGELOG.md) |

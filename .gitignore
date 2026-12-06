@@ -30,3 +30,9 @@ data/logs/
 *.backup
 .superpowers/
 data/paper/
+
+# Generated discovery output and earnings cache (keep local)
+/data/earnings_cache/
+/scans/*
+!/scans/examples/
+/scripts/scans/
