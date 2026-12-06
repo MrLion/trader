@@ -1,3 +1,31 @@
+## [Unreleased] — 2026-12-06 — Repository cleanup and tooling consolidation
+
+### Changed
+- Consolidated atomic JSON persistence in `traderlib/persistence.py`, preserving existing helper import names.
+- Consolidated identical legacy test-trade filters used by the portfolio and sync CLIs in `traderlib/trade_filters.py`; other filtering policies remain unchanged.
+- Shared exit-signal application between streamed and polled price paths, preserving their exit scheduling behavior. This refactor does not fix the existing scale-out submission/fill accounting limitations.
+- Unified Makefile and GitHub Actions test commands through `scripts/run_tests.sh`. The runner executes one pytest invocation, propagates failures, preserves argument boundaries, and uses the existing CI coverage floor of 20%.
+- Corrected CI coverage artifact paths and aligned required dependencies across package and requirements declarations (`PyYAML`, `pandas-market-calendars`, and `rich`).
+- Updated obsolete scraper, watchlist, and position-viewing instructions; labeled the documentation gap analysis as historical.
+
+### Removed
+- Stopped tracking 421 earnings-cache files and 44 generated scan outputs/mockups; local copies are preserved and ignored. Retained two historical report examples under `scans/examples/`.
+- Removed six exact duplicate planning documents before making the entire `plans/` directory local-only. Planning files remain on the originating workstation and are now ignored by Git.
+- Removed unreferenced documentation images, the CAN SLIM reference file, and terminal-animation demos after preserving local backups outside the repository.
+- Stopped tracking local agent metadata and the legacy daily tracker; both remain available locally and are ignored.
+- These removals do not erase files from existing Git history.
+
+### Validation
+- 258 focused tests passed in an isolated copy without repository credentials.
+- Seven failures encountered in broader checks were also reproduced against the pre-cleanup code; the full suite is not reported as passing.
+- Verified shell syntax, Python/TOML/YAML parsing, Git whitespace checks, runner failure propagation, and preservation of local planning/runtime files.
+
+### Commits
+- `05230cc` — Remove generated artifacts and duplicate plans.
+- `cce9cd9` — Consolidate tooling and keep planning files local.
+
+---
+
 ## [0.6.19.20] — 2026-06-26 — Fix — Same-level re-entry rejection for repeat losing trades
 
 ### Added
