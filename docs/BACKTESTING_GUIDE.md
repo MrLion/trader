@@ -334,7 +334,7 @@ For time-varying ticker universes, use the historical watchlist from the MC Stoc
 
 ```bash
 # Scrape historical watchlists first (one-time)
-python3 scripts/mcstock_historical_scraper.py --weeks 52
+python3 scripts/mcstock_scraper.py --mode historical --start 2024-01-01 --end 2025-04-01
 
 # Then backtest with date-aware ticker filtering
 python3 scripts/backtest.py --start 2024-01-01 --end 2025-04-01 --watchlist mc_historical_watchlists.csv

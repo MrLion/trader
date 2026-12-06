@@ -37,7 +37,7 @@ Organized by task and user type.
 | [Watchlist Manager](scripts/watchlist_manager.md) | Watchlist population, add, remove, list |
 | [MC Stock Scraper](scripts/mcstock_scraper.md) | Trade ideas and historical archives |
 | [Paper Portfolio](scripts/paper_portfolio.md) | Paper trading portfolio management |
-| [Show Positions](scripts/show_positions.md) | Quick open-positions viewer |
+| [Show Positions](scripts/show_positions.md) | Portfolio position viewing commands |
 | [Utility Scripts](scripts/utility_scripts.md) | Doctor, setup, validate, sync, cleanup |
 | [Backtesting](BACKTESTING_GUIDE.md) | Backtest engine usage, strategies, reporting |
 | [Reports](reports/README.md) | Pre-market and post-market reports |

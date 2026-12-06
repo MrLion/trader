@@ -50,12 +50,12 @@ doctor:
 # Run tests
 test:
 	@echo "Running tests..."
-	@PAPER_TRADING_DATA_DIR=/tmp/test_data python3 -m pytest tests/ -v --cov=traderlib --cov=scripts --cov-branch
+	@bash scripts/run_tests.sh
 
 # Run tests with coverage report
 test-coverage:
 	@echo "Running tests with coverage..."
-	@PAPER_TRADING_DATA_DIR=/tmp/test_data python3 -m pytest tests/ -v --cov=traderlib --cov=scripts --cov-branch --cov-report=html
+	@bash scripts/run_tests.sh --html
 	@echo "Coverage report: .gstack/qa-reports/coverage/html/index.html"
 
 # Run pre-commit hooks on staged files

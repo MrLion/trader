@@ -26,6 +26,9 @@ pandas-market-calendars>=4.3.0
 # Environment configuration (for .env support)
 python-dotenv>=1.0.0
 
+# Terminal dashboard
+rich>=13.0.0
+
 # Configuration
 pyyaml>=6.0
 

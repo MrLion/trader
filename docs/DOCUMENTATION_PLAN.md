@@ -1,3 +1,7 @@
+> Historical planning document. This inventory is not current. Architecture documentation
+> now exists in [ARCHITECTURE.md](ARCHITECTURE.md); use [README.md](README.md)
+> for the maintained documentation index.
+
 # Documentation Gap Analysis & Plan
 
 ## Current Documentation Inventory

@@ -2,9 +2,7 @@
 """Order lifecycle manager for Alpaca paper trading."""
 
 import json
-import os
 import queue
-import tempfile
 import threading
 import time
 from datetime import datetime
@@ -14,28 +12,9 @@ from dataclasses import dataclass, asdict, field
 from enum import Enum
 
 from traderlib.paths import data_dir as _data_dir
+from traderlib.persistence import atomic_write_json as _atomic_write_json
 
 
-def _atomic_write_json(filepath: Path, data: dict) -> None:
-    """Write JSON atomically using temp file + rename.
-
-    Prevents data corruption if process crashes during write.
-    FINDING-009: Concurrent file writes protection.
-    """
-    filepath = Path(filepath)
-    dir_name = filepath.parent
-
-    fd, temp_path = tempfile.mkstemp(dir=dir_name, suffix='.tmp')
-    try:
-        with os.fdopen(fd, 'w') as f:
-            json.dump(data, f, indent=2)
-        os.replace(temp_path, filepath)
-    except Exception:
-        try:
-            os.unlink(temp_path)
-        except FileNotFoundError:
-            pass
-        raise
 
 
 class OrderStatus(Enum):

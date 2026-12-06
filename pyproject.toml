@@ -34,6 +34,8 @@ dependencies = [
     "pytz>=2023.3",
     "python-dotenv>=1.0.0",
     "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "pandas-market-calendars>=4.3.0",
 ]
 
 [project.optional-dependencies]
@@ -80,6 +82,7 @@ line_length = 120
 known_first_party = ["traderlib"]
 
 [tool.pytest.ini_options]
+markers = ["slow: long-running tests excluded by scripts/run_tests.sh --fast"]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 addopts = [

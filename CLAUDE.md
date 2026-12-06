@@ -61,7 +61,7 @@ This is a tool for traders, not developers. Every plan, every line of code, ever
 - Entry analysis: `entry_signals.py`, `trend_screener.py`
 - Market scans: `sector_scan_comprehensive.py`
 - Reports: `premarket_report.py`, `postmarket_report.py`, `deliver_report.py`
-- Trading engine: `paper_engine_alpaca.py`, `paper_portfolio.py`, `show_positions.py`
+- Trading engine: `paper_engine_alpaca.py`, `paper_portfolio.py`
 - Data scraping: `mcstock_scraper.py`
 - Utilities: `watchlist_manager.py`, `backtest.py`, `doctor.py`, `sync_state.py`
 - Setup: `setup_alpaca.py`, `validate_alpaca.py`

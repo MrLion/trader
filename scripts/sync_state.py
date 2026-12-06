@@ -9,6 +9,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from traderlib.alpaca_client import AlpacaClient
 from traderlib.paths import data_dir
+from traderlib.trade_filters import is_legacy_test_trade as _is_test_trade
 
 # Data paths - resolved via traderlib.paths
 DATA_DIR = data_dir()
@@ -16,25 +17,6 @@ TRADES_FILE = DATA_DIR / 'paper_trades.jsonl'
 DAILY_TRACKER_FILE = DATA_DIR / 'daily_tracker.json'
 
 
-def _is_test_trade(trade: dict) -> bool:
-    """Detect test trades using metadata patterns."""
-    meta = trade.get('_meta', {})
-    ticker = trade.get('ticker', '')
-    price = trade.get('entry_price', 0)
-
-    # Explicit test mode flag
-    if meta.get('test_mode'):
-        return True
-
-    # Known test pattern: AAPL at exactly $150.00 (synthetic test price)
-    if ticker == 'AAPL' and price == 150.0:
-        return True
-
-    # Known test patterns in validation failures
-    if meta.get('validation_failed'):
-        if ticker in ('MSFT', 'GOOGL', 'STOCK0', 'STOCK1', 'STOCK2'):
-            return True
-    return False
 
 
 def count_production_trades():

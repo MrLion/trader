@@ -36,3 +36,10 @@ data/paper/
 /scans/*
 !/scans/examples/
 /scripts/scans/
+
+# Local agent metadata and legacy runtime tracking
+/.openclaw/
+/data/daily_tracker.json
+
+# Local planning documents
+/plans/

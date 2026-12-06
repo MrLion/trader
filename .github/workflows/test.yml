@@ -39,12 +39,12 @@ jobs:
         PAPER_TRADING_DATA_DIR: /tmp/test_data
       run: |
         mkdir -p $PAPER_TRADING_DATA_DIR
-        pytest tests/ -v --cov=scripts --cov-branch --cov-report=xml --cov-report=term-missing
+        bash scripts/run_tests.sh
 
     - name: Upload coverage to Codecov
       uses: codecov/codecov-action@v4
       with:
-        file: ./coverage.xml
+        file: .gstack/qa-reports/coverage/coverage.xml
         flags: unittests
         name: codecov-umbrella
         fail_ci_if_error: false
@@ -54,8 +54,7 @@ jobs:
       with:
         name: coverage-report-python-${{ matrix.python-version }}
         path: |
-          coverage.xml
-          htmlcov/
+          .gstack/qa-reports/coverage/
         retention-days: 7
 
   coverage-threshold:
@@ -79,4 +78,4 @@ jobs:
         PAPER_TRADING_DATA_DIR: /tmp/test_data
       run: |
         mkdir -p $PAPER_TRADING_DATA_DIR
-        pytest tests/ --cov=scripts --cov-branch --cov-fail-under=20
+        bash scripts/run_tests.sh --ci

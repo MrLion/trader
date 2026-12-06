@@ -4,7 +4,7 @@ WATCHLIST MANAGER - Automated Watchlist Population & Management
 ================================================================
 
 A command-line tool for managing the trading watchlist. Entry scoring
-is handled automatically by analyze_watchlist.py based on Stage 2 score,
+is handled automatically by entry_signals.py based on Stage 2 score,
 risk %, proximity to pivot, and momentum.
 
 USAGE:
@@ -44,29 +44,23 @@ WATCHLIST CRITERIA (from AGENTS.MD):
 
 ENTRY SCORING:
 --------------
-    Entry scores are calculated by analyze_watchlist.py (max 100 pts):
-    - Stage 2 Score: 30 pts max (≥4/4 = +30, ≥3/4 = +20, etc.)
-    - Risk %: 30 pts max (<10% = +30, <15% = +20, etc.)
-    - Proximity: 25 pts max (<3% = +25, <5% = +15, etc.)
-    - Momentum: 15 pts max (6M return >50% = +15, >25% = +10)
-
-    Tier 1: ≥60 pts | Tier 2: 40-59 pts | Tier 3: <40 pts
+    Entry scoring is implemented in traderlib/stage2_utils.py and displayed by
+    scripts/entry_signals.py. Refer to that implementation for current weights.
 
 FILES:
 ------
     Watchlist data: /data/watchlist.csv
-    Scan input:    /scans/*.csv (from midday_scan.py or other scanners)
+    Scan input:    /scans/*.csv (from configured scanners)
 
 EXAMPLE WORKFLOW:
 -----------------
-    1. Run midday scan: python3 midday_scan.py
-       -> Saves to scans/leading_stocks_YYYY-MM-DD.csv
+    1. Export a candidate CSV from your scanner.
 
     2. Populate watchlist:
        python3 watchlist_manager.py populate scans/leading_stocks_2026-04-06.csv
 
     3. Analyze for entry scores:
-       python3 scripts/analyze_watchlist.py
+       python3 scripts/entry_signals.py
 
     4. Remove names that fall below criteria or rank in Tier 3 consistently
 
@@ -243,7 +237,7 @@ def list_watchlist():
         print("\n💡 HOW TO POPULATE:")
         print("   1. From scan CSV: python3 scripts/watchlist_manager.py populate scans/leading_stocks_YYYY-MM-DD.csv")
         print("   2. Add single ticker: python3 scripts/watchlist_manager.py add AAPL")
-        print("   3. Run midday scan: python3 scripts/midday_scan.py")
+        print("   3. Run discovery: python3 scripts/trend_screener.py --mode discovery")
         print("   4. Sector scan: python3 scripts/sector_scan_comprehensive.py")
         print("\n   See docs/getting-started.md for full workflow")
         return
@@ -274,7 +268,7 @@ def list_watchlist():
 
     print(f"\n📋 WATCHLIST ({len(df)} total)\n")
     print(display_df.to_string(index=False))
-    print(f"\n💡 Run `python3 scripts/analyze_watchlist.py` to see entry scores (Tier 1/2/3)")
+    print(f"\n💡 Run `python3 scripts/entry_signals.py` to see entry scores (Tier 1/2/3)")
     print(f"   Stage 2 Score: 0-10 (8 = Price > 20/50/100/200 MA, proper stacking, 200MA rising, within 25% of high, above 1.25x low)")
 
 def remove_ticker(ticker, dry_run=False):

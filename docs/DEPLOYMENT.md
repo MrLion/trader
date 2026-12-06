@@ -93,8 +93,8 @@ For production, use a systemd service file or Docker secrets instead of `.env`.
 ### Weekend (Sunday)
 
 ```bash
-# Weekly review preparation
-0 18 * * 0 cd /opt/trader && python3 scripts/mcstock_historical_scraper.py --weeks 4
+# Weekly review preparation (Linux/GNU date; escape % in crontab)
+0 18 * * 0 cd /opt/trader && python3 scripts/mcstock_scraper.py --mode historical --start "$(date -d '4 weeks ago' +\%F)" --end "$(date +\%F)"
 ```
 
 ---

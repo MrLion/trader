@@ -18,6 +18,7 @@ import pandas as pd
 import sys
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from traderlib.paths import data_dir
+from traderlib.trade_filters import is_legacy_test_trade as _is_test_trade
 from traderlib.trading_exceptions import TradingExceptionHandler
 from traderlib.validation import validate_ticker
 from traderlib.sector_resolver import SectorResolver
@@ -92,26 +93,6 @@ def format_pct(value: float) -> str:
     return f"{color} {value:+.2f}%"
 
 
-def _is_test_trade(trade: dict) -> bool:
-    """Detect test trades using same logic as paper_state.py."""
-    meta = trade.get('_meta', {})
-    ticker = trade.get('ticker', '')
-    price = trade.get('entry_price', 0)
-
-    # Explicit test mode flag
-    if meta.get('test_mode'):
-        return True
-
-    # Known test pattern: AAPL at exactly $150.00 (synthetic test price)
-    if ticker == 'AAPL' and price == 150.0:
-        return True
-
-    # Known test patterns in validation failures
-    if meta.get('validation_failed'):
-        if ticker in ('MSFT', 'GOOGL', 'STOCK0', 'STOCK1', 'STOCK2'):
-            return True
-
-    return False
 
 
 def _calculate_day_stats(trades_file: Path) -> Dict:

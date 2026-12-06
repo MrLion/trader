@@ -44,7 +44,7 @@ python3 scripts/entry_signals.py
 | **Scans** | `sector_scan_comprehensive.py`, `trend_screener.py` | [Trend Screener](docs/trend_screener/USER_GUIDE.md) |
 | **Reports** | `premarket_report.py`, `postmarket_report.py`, `deliver_report.py` | [Reports](docs/reports/) |
 | **Backtesting** | `backtest.py` | [Backtesting Guide](docs/BACKTESTING_GUIDE.md) |
-| **Trading** | `paper_engine_alpaca.py --mode paper\|live`, `paper_portfolio.py`, `show_positions.py` | [docs/trading-modes.md](docs/trading-modes.md) |
+| **Trading** | `paper_engine_alpaca.py --mode paper\|live`, `paper_portfolio.py` | [docs/trading-modes.md](docs/trading-modes.md) |
 | **Watchlist** | `watchlist_manager.py`, `mcstock_scraper.py` | [TOOLS.md](TOOLS.md) |
 | **Setup** | `setup_alpaca.py`, `validate_alpaca.py`, `doctor.py` | [docs/getting-started.md](docs/getting-started.md) |
 | **Utilities** | `sync_state.py`, `clean_test_trades.py`, `risk_config_demo.py` | [docs/scripts/utility_scripts.md](docs/scripts/utility_scripts.md) |

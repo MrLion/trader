@@ -1,61 +1,26 @@
 # MC Stock Charts Scraper
 
-Trade ideas and historical report scraper for MC Stock Charts.
+Daily and historical modes are provided by one script, `scripts/mcstock_scraper.py`.
+The former historical scraper was merged into this command.
 
----
+Requires `MCSTOCK_USER` and `MCSTOCK_PASS` in the environment or local `.env`.
 
-## Overview
-
-Two scripts for fetching trade ideas and historical archives from `mcstockcharts.com`.
-
----
-
-## Daily Report: mcstock_scraper.py
-
-Scrapes the latest trade ideas report.
+## Daily report
 
 ```bash
-# Fetch latest report
-python3 scripts/mcstock_scraper.py
-
-# Custom output path
-python3 scripts/mcstock_scraper.py --output scans/mcstock_latest.csv
+python3 scripts/mcstock_scraper.py --mode single
+python3 scripts/mcstock_scraper.py --mode single --date 2026-04-06
 ```
 
-**Requires:** `MCSTOCK_USER` and `MCSTOCK_PASS` environment variables.
-
----
-
-## Historical Archives: mcstock_historical_scraper.py
-
-Scrapes historical weekly reports for backtesting.
+## Historical reports
 
 ```bash
-# Fetch last 10 weeks
-python3 scripts/mcstock_historical_scraper.py --weeks 10
-
-# Fetch last 4 weeks
-python3 scripts/mcstock_historical_scraper.py --weeks 4
+python3 scripts/mcstock_scraper.py --mode historical --start 2026-04-01 --end 2026-04-30
 ```
 
-**Output:** CSVs with ticker, setup type, pivot price, stop level.
+Historical mode requires both date bounds. It emits weekly ticker membership
+for date-aware backtests. Daily mode emits trade ideas; the formats differ.
+Use `--help` for current options rather than the removed script's flags.
 
----
-
-## Output Columns
-
-| Column | Description |
-|--------|-------------|
-| `Ticker` | Stock symbol |
-| `Setup` | Pattern type (VCP, Flat Base, etc.) |
-| `Pivot_Price` | Buy point |
-| `Stop_Level` | Initial stop loss |
-| `Risk_%` | Risk percentage |
-| `Notes` | Additional context |
-
----
-
-## Related
-
-- [Backtesting Guide](../BACKTESTING_GUIDE.md) — Using historical data
-- [Watchlist Manager](watchlist_manager.md) — Importing scan results
+See [Backtesting Guide](../BACKTESTING_GUIDE.md) and
+[Watchlist Manager](watchlist_manager.md).

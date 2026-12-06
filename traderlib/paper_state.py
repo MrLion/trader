@@ -4,39 +4,16 @@
 import json
 import logging
 import os
-import tempfile
 from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional
 from dataclasses import dataclass, asdict, field
 
 from traderlib.paths import data_dir
+from traderlib.persistence import atomic_write_json as _atomic_write_json
 from traderlib.trading_exceptions import TradingExceptionHandler
 
 
-def _atomic_write_json(filepath: Path, data: dict) -> None:
-    """Write JSON atomically using temp file + rename.
-
-    Prevents data corruption if process crashes during write.
-    FINDING-009: Concurrent file writes protection.
-    """
-    filepath = Path(filepath)
-    dir_name = filepath.parent
-
-    # Write to temp file in same directory (atomic rename requires same filesystem)
-    fd, temp_path = tempfile.mkstemp(dir=dir_name, suffix='.tmp')
-    try:
-        with os.fdopen(fd, 'w') as f:
-            json.dump(data, f, indent=2)
-        # Atomic rename - replaces target file only if write succeeds
-        os.replace(temp_path, filepath)
-    except Exception:
-        # Clean up temp file on any error
-        try:
-            os.unlink(temp_path)
-        except FileNotFoundError:
-            pass
-        raise
 
 # Data paths - resolved via traderlib.paths so PAPER_TRADING_DATA_DIR is honored
 DATA_DIR = data_dir()

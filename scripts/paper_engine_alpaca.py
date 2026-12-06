@@ -990,6 +990,11 @@ class AlpacaPaperEngine:
         historical_data = self._get_historical_for_exits(ticker)
         signal = self.exits.evaluate_exit(position, current_price, historical_data=historical_data)
 
+        await self._apply_exit_signal(ticker, signal)
+
+    async def _apply_exit_signal(self, ticker: str, signal: ExitSignal, defer_exit: bool = False):
+        """Apply an evaluated signal for both streamed and polled prices."""
+        position = self.state.positions[ticker]
         # Handle scale_out before stop update
         scale_out_info = signal.metadata.get('scale_out') if signal.metadata else None
         if scale_out_info:
@@ -1015,7 +1020,10 @@ class AlpacaPaperEngine:
             self.state.update_stop(ticker, signal.new_stop, signal.new_stop_type)
 
         if signal.should_exit:
-            await self._execute_exit(ticker, signal)
+            if defer_exit:
+                asyncio.create_task(self._execute_exit(ticker, signal))
+            else:
+                await self._execute_exit(ticker, signal)
 
     async def _check_exits(self):
         """Check all open positions for exits.
@@ -1057,29 +1065,7 @@ class AlpacaPaperEngine:
             historical_data = self._get_historical_for_exits(ticker)
             signal = self.exits.evaluate_exit(position, current_price, historical_data=historical_data)
 
-            # Handle scale_out before stop update
-            scale_out_info = signal.metadata.get('scale_out') if signal.metadata else None
-            if scale_out_info:
-                shares_to_sell = scale_out_info['shares_to_sell']
-                if shares_to_sell > 0 and shares_to_sell < position.shares:
-                    order = self.order_manager.submit_exit(
-                        ticker=ticker,
-                        shares=shares_to_sell,
-                        reason=signal.reason
-                    )
-                    if order:
-                        position.shares -= shares_to_sell
-                        position.record_scale_out(scale_out_info['trigger_r'])
-                        self.state.save_state()
-
-            # Apply stop update if returned (no mutation inside evaluate_exit)
-            if signal.new_stop is not None:
-                position.stop_price = signal.new_stop
-                position.current_stop_type = signal.new_stop_type
-                self.state.update_stop(ticker, signal.new_stop, signal.new_stop_type)
-
-            if signal.should_exit:
-                asyncio.create_task(self._execute_exit(ticker, signal))
+            await self._apply_exit_signal(ticker, signal, defer_exit=True)
 
     async def _check_entries(self):
         """Scan for entry opportunities using configured thresholds."""
