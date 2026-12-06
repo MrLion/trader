@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "trader"
-version = "0.3.0"
+version = "0.6.19.21"
 description = "A systematic stock trading workflow system for momentum-driven swing trading"
 readme = "README.md"
 requires-python = ">=3.11"

@@ -1,4 +1,4 @@
-## [Unreleased] — 2026-12-06 — Repository cleanup and tooling consolidation
+## [0.6.19.21] — 2026-12-06 — Fix — Repository cleanup and tooling consolidation
 
 ### Changed
 - Consolidated atomic JSON persistence in `traderlib/persistence.py`, preserving existing helper import names.

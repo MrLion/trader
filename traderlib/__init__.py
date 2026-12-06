@@ -23,7 +23,7 @@ from .risk_config import (
     reset_risk_config,
 )
 
-__version__ = "0.3.1"
+__version__ = "0.6.19.21"
 __all__ = [
     "EconomicCalendar",
     "EconomicEvent",
